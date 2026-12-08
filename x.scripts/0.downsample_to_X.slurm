@@ -1,10 +1,10 @@
 #!/bin/bash
 #SBATCH --partition cpu
-#SBATCH --time=12:00:00
+#SBATCH --time=01:00:00
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=1
-#SBATCH --mem=8G
+#SBATCH --mem=4G
 #SBATCH --account jgoudet_barn_owl
 #SBATCH --job-name=downsample
 #SBATCH -o OUT/%x_%A.stdout

@@ -10,13 +10,13 @@ Submit as such
 
 ```shell
 
-awk '{print "sbatch 0.downsample_to_X.slurm 2 "$1}' ../0.lists/RP_bams_to_use.txt
-awk '{print "sbatch 0.downsample_to_X.slurm 1 "$1}' ../0.lists/RP_bams_to_use.txt
-awk '{print "sbatch 0.downsample_to_X.slurm 0.5 "$1}' ../0.lists/RP_bams_to_use.txt
+awk '{print "sbatch 0.downsample_to_X.slurm 2 "$1}' ../0.lists/RP_bams_to_use.txt | bash
+awk '{print "sbatch 0.downsample_to_X.slurm 1 "$1}' ../0.lists/RP_bams_to_use.txt | bash
+awk '{print "sbatch 0.downsample_to_X.slurm 0.5 "$1}' ../0.lists/RP_bams_to_use.txt | bash
 
-awk '{print "sbatch 0.downsample_to_X.slurm 2 "$1}' ../0.lists/lc_bams_to_use.txt
-awk '{print "sbatch 0.downsample_to_X.slurm 1 "$1}' ../0.lists/lc_bams_to_use.txt
-awk '{print "sbatch 0.downsample_to_X.slurm 0.5 "$1}' ../0.lists/lc_bams_to_use.txt
+awk '{print "sbatch 0.downsample_to_X.slurm 2 "$1}' ../0.lists/lc_bams_to_use.txt | bash
+awk '{print "sbatch 0.downsample_to_X.slurm 1 "$1}' ../0.lists/lc_bams_to_use.txt | bash
+awk '{print "sbatch 0.downsample_to_X.slurm 0.5 "$1}' ../0.lists/lc_bams_to_use.txt | bash
 ```
 
 Careful the latter commands will submit 1.2k jobs each so space them out. 
