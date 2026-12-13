@@ -38,9 +38,9 @@ STITCH needs a set of variant positions to run so we need to call variants in th
 do it with `1.call_variants_lc.slurm`
 
 ```shell
-awk '{print "sbatch 1.call_variants_lc.slurm 2 "$1}' ../0.lists/autosomes.txt 
-awk '{print "sbatch 1.call_variants_lc.slurm 1 "$1}' ../0.lists/autosomes.txt
-awk '{print "sbatch 1.call_variants_lc.slurm 0.5 "$1}' ../0.lists/autosomes.txt
+awk '{print "sbatch 1.call_variants_lc.slurm 2 "$1}' ../0.lists/autosomes.txt | bash
+awk '{print "sbatch 1.call_variants_lc.slurm 1 "$1}' ../0.lists/autosomes.txt | bash
+awk '{print "sbatch 1.call_variants_lc.slurm 0.5 "$1}' ../0.lists/autosomes.txt | bash
 ```
 
 This writes a file of SNP positions and alleles in `../1.data/2.snplists/` which can be used with STITCH
@@ -50,7 +50,7 @@ This writes a file of SNP positions and alleles in `../1.data/2.snplists/` which
 Call SNPs in the 93 High Coverage samples per autosomal scaffold using `2.0.call_variants_hc.slurm`
 
 ```shell
-awk '{print "sbatch 2.0.call_variants_hc.slurm "$1}' ../0.lists/autosomes.txt
+awk '{print "sbatch 2.0.call_variants_hc.slurm "$1}' ../0.lists/autosomes.txt | bash 
 ```
 
 3. Run STITCH

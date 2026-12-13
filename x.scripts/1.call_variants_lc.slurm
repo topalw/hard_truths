@@ -1,10 +1,10 @@
 #!/bin/bash
 #SBATCH --partition cpu
-#SBATCH --time=12:00:00
+#SBATCH --time=72:00:00
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=1
-#SBATCH --mem=8G
+#SBATCH --mem=6G
 #SBATCH --account jgoudet_barn_owl
 #SBATCH --job-name=get_SNP_pos
 #SBATCH -o OUT/%x_%A.stdout
@@ -44,7 +44,7 @@ fi
 bcftools mpileup -B -q 20 -Q 20 -a "INFO/AD,AD,DP" -f ${ref} -R ${mask} -Ou -b ${bamlist} |\
  bcftools call -V indels -mv -Ou |\
  bcftools view -m2 -M2 -Ou |\
- bcftools query -i 'F_MISSING<=0.3 && QUAL>=20' -f "%CHROM\t%POS\t%REF\t%ALT" >\
+ bcftools query -i 'QUAL>=20' -f "%CHROM\t%POS\t%REF\t%ALT" >\
  ${SNPs}
 
 

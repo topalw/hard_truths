@@ -29,7 +29,12 @@ fraction=$(echo "$target / $current" | bc -l)
 
 echo "fraction of coverage is $fraction"
 
-samtools view -b -s 42"${fraction#0}" $bam > $outbam
+if (( $(echo "$fraction >= 1" | bc -l) )); then
+    echo "target >= current coverage, skipping downsampling"
+    samtools view --write-index -b $bam > $outbam
+else
+    samtools view --write-index -b -s 42"${fraction#0}" $bam > $outbam
+fi
 
 new=$(samtools coverage -d 500 -q 20 -Q 20 ${outbam} | awk 'NR>1{sum+=$7*($3-$2+1); len+=($3-$2+1)} END{print sum/len}' )
 
