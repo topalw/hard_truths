@@ -117,3 +117,14 @@ for bed in Fa_chr*.bed; do
 done
 
 ```
+
+
+Then we can run STITCH for each 5Mb window -- ideally this would be in a 12h run with 12 Gb RAM for 4 cores
+
+```Shell 
+
+for file in ../1.data/2.snplist/windows/*.txt ; do
+	sbatch 3.STITCH_run1.slurm $file 
+done
+```
+
