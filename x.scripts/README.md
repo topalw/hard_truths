@@ -55,4 +55,65 @@ awk '{print "sbatch 2.0.call_variants_hc.slurm "$1}' ../0.lists/autosomes.txt | 
 
 3. Run STITCH
 
+First you need to make the 5mb windows with 4Mb step to parallelize STITCH - and for it to finish this year
 
+The following code splits the reference in such windows then overlaps the lc SNPs and drops any window with less 
+than 1k SNPs - arbitrary but good sanity check. 
+
+```Shell
+mkdir -p ../0.lists/windows 
+
+cd ../0.lists/windows
+
+#make 5Mb windows with 4Mb step
+
+window=5000000
+overlap=1000000
+step=$((window - overlap))
+
+while read -r chrom len rest; do
+    outfile="${chrom}.bed"
+    > "$outfile"
+    start=0
+    while [ "$start" -lt "$len" ]; do
+        end=$((start + window))
+        if [ "$end" -gt "$len" ]; then
+            end=$len
+        fi
+        echo -e "${chrom}\t${start}\t${end}" >> "$outfile"
+        start=$((start + step))
+    done
+done < /work/FAC/FBM/DEE/jgoudet/barn_owl/Common/mapping_tytoalba2026/auxiliary_files/refgenome/Final_FatherAssembly.fa.fai
+
+# overlap snp positions 
+
+mkdir -p ../../1.data/2.snplists/windows
+min_snps=1000
+
+for bed in Fa_chr*.bed; do
+    chrom=$(basename "$bed" .bed)   # e.g. Fa_chr1
+
+    for snplist in ../../1.data/2.snplists/*_${chrom}.snplist.txt; do
+        [ -f "$snplist" ] || continue
+        prefix=$(basename "$snplist" | sed "s/_${chrom}.snplist.txt//")   # e.g. 0.5x, 1x, 2x
+
+        while read -r bchrom start end; do
+            start_mb=$((start / 1000000))
+            end_mb=$((end / 1000000))
+            out="../../1.data/2.snplists/windows/${prefix}_${chrom}_${start_mb}_${end_mb}mb_snplist.txt"
+            tmp="${out}.tmp"
+
+            awk -v s="$start" -v e="$end" '$2 > s && $2 <= e' "$snplist" > "$tmp"
+            n=$(wc -l < "$tmp")
+
+            if [ "$n" -lt "$min_snps" ]; then
+                echo "${chrom} ${start}-${end}: insufficient SNPs (${n})"
+                rm -f "$tmp"
+            else
+                mv "$tmp" "$out"
+            fi
+        done < "$bed"
+    done
+done
+
+```
